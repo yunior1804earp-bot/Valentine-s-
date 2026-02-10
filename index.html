@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(to bottom, #0f0f1a, #1c1c2e);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    padding: 40px 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+button {
+    background-color: #ff4d6d;
+    border: none;
+    padding: 12px 25px;
+    font-size: 18px;
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 10px;
+}
+
+button:hover {
+    background-color: #ff1e4d;
+}
+
+.hidden { display: none; }
+
+.photo {
+    width: 260px;
+    margin: 15px;
+    border-radius: 15px;
+    animation: fadeIn 2s ease-in;
+}
+
+video {
+    width: 320px;
+    margin: 20px;
+    border-radius: 15px;
+}
+
+.poem {
+    margin-top: 40px;
+    font-style: italic;
+    opacity: 0;
+    transition: opacity 2s;
+    font-size: 20px;
+}
+
+.show { opacity: 1; }
+
+.music-buttons button {
+    background-color: #ffd166;
+    color: black;
+    font-size: 16px;
+}
+
+.music-buttons button:hover {
+    background-color: #ffb703;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="start">
+    <h1>Something made only for you…</h1>
+    <button onclick="openLetter()">Open ❤️</button>
+</div>
+
+<div class="container hidden" id="letter">
+    <h1>My Love,</h1>
+    <p>
+    Loving you has been the most beautiful part of my life.
+    Your laugh, your eyes between blue and green,
+    the way you hold my arm when you sleep,
+    the way you care for me…
+    everything about you feels like home.
+    </p>
+
+    <h2>Will you be my Valentine?</h2>
+    <button onclick="showMemories()">Yes ❤️</button>
+    <button id="noBtn">No 😅</button>
+</div>
+
+<div class="container hidden" id="memories">
+    <h1>You said YES ❤️</h1>
+
+    <!-- Música principal -->
+    <iframe id="musicPlayer" width="0" height="0"
+    src="https://www.youtube.com/embed/PVSV7HASQLk?autoplay=1&loop=1&playlist=PVSV7HASQLk"
+    frameborder="0" allow="autoplay"></iframe>
+
+    <h2>Our Songs 💛</h2>
+    <div class="music-buttons">
+        <button onclick="changeSong('PVSV7HASQLk')">A Sky Full of Stars</button>
+        <button onclick="changeSong('nV9s8kkXk6I')">Song 2</button>
+        <button onclick="changeSong('rgx_peYT9ZY')">Song 3</button>
+        <button onclick="changeSong('GkEjCynfk_E')">Song 4</button>
+    </div>
+
+    <!-- Fotos -->
+    <img src="https://drive.google.com/uc?export=view&id=1GXrwdy7GSrO93htD0QN0hwwwIqyUANaf" class="photo">
+    <img src="https://drive.google.com/uc?export=view&id=1YrWAMJmbKF8TdrfR56uwZ5MJTBOWU4W4" class="photo">
+    <img src="https://drive.google.com/uc?export=view&id=15GJwDFY4unuxWHM8MH_LcnCojI3qAlBN" class="photo">
+    <img src="https://drive.google.com/uc?export=view&id=1-uJ6XU-AlV5zUQ4QxSsE5uKQ2-dxDGZZ" class="photo">
+    <img src="https://drive.google.com/uc?export=view&id=1UEjmASDZNxaJu5QcB_tbaDzXx2JaE9wT" class="photo">
+    <img src="https://drive.google.com/uc?export=view&id=1CEcCr-hGbmdJgzc0HUDBI3MVf6GswA1t" class="photo">
+    <img src="https://drive.google.com/uc?export=view&id=1yZQhpPzr_1aFkAw-7lUGL22oru_ur0xF" class="photo">
+
+    <!-- Videos -->
+    <video controls>
+        <source src="https://drive.google.com/uc?export=download&id=1CidAlxcnFwzDeK0kahCdY9kseU70R0it" type="video/mp4">
+    </video>
+
+    <video controls>
+        <source src="https://drive.google.com/uc?export=download&id=1c_-HhjmnOihoi7v2e6lhD9r8Wk_Jbfjo" type="video/mp4">
+    </video>
+
+    <!-- Poemas -->
+    <div class="poem" id="poem1">You are warmer than the sun… your light doesn’t burn, it embraces.</div>
+    <div class="poem" id="poem2">Every time I look at the stars, I don’t make wishes… I think of you.</div>
+    <div class="poem" id="poem3">I love your laugh, your drama, your eyes between blue and green.</div>
+    <div class="poem" id="poem4">In every lifetime, I would still choose you.</div>
+
+</div>
+
+<script>
+function openLetter() {
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("letter").classList.remove("hidden");
+}
+
+function showMemories() {
+    document.getElementById("letter").classList.add("hidden");
+    document.getElementById("memories").classList.remove("hidden");
+
+    setTimeout(() => document.getElementById("poem1").classList.add("show"), 2000);
+    setTimeout(() => document.getElementById("poem2").classList.add("show"), 5000);
+    setTimeout(() => document.getElementById("poem3").classList.add("show"), 8000);
+    setTimeout(() => document.getElementById("poem4").classList.add("show"), 11000);
+}
+
+function changeSong(videoId) {
+    document.getElementById("musicPlayer").src =
+    "https://www.youtube.com/embed/" + videoId + "?autoplay=1&loop=1&playlist=" + videoId;
+}
+
+document.getElementById("noBtn").addEventListener("mouseover", function() {
+    this.style.position = "absolute";
+    this.style.top = Math.random() * window.innerHeight + "px";
+    this.style.left = Math.random() * window.innerWidth + "px";
+});
+
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.innerHTML = "❤️";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 800);
+</script>
+
+</body>
+      </html>
